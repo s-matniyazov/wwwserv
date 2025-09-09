@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <title>Retro Radio (Minimal)</title>
+  <style>
+    body {
+      font-family: 'Courier New', monospace;
+      background: #f0f0f0; /* och kulrang */
+      color: #222;
+      text-align: center;
+      margin: 0;
+      padding: 40px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 30px;
+      color: #111;
+    }
+
+    .radio-box {
+      width: 380px;
+      margin: 0 auto;
+      padding: 30px;
+      background: #fff;
+      border: 4px solid #333;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      position: relative;
+    }
+
+    .antenna {
+      width: 4px;
+      height: 70px;
+      background: #333;
+      position: absolute;
+      top: -75px;
+      left: 50%;
+      margin-left: -2px;
+      border-radius: 2px;
+    }
+
+    .speaker {
+      width: 90px;
+      height: 90px;
+      background: radial-gradient(circle, #ccc 20%, #999 70%, #555 100%);
+      border-radius: 50%;
+      margin: 15px auto;
+      box-shadow: inset 0 0 8px #333;
+    }
+
+    .controls {
+      margin-top: 20px;
+    }
+
+    audio {
+      width: 100%;
+      outline: none;
+      filter: grayscale(100%) contrast(120%);
+    }
+
+    footer {
+      margin-top: 30px;
+      font-size: 0.85rem;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <h1>?? Retro Radio</h1>
+
+  <div class="radio-box">
+    <div class="antenna"></div>
+    <div class="speaker"></div>
+    <div class="controls">
+      <audio controls autoplay>
+        <source src="http://localhost:8000/live" type="audio/mpeg">
+        Sizning brauzeringiz audio elementni qo‘llamaydi.
+      </audio>
+    </div>
+  </div>
+
+  <footer>
+    24/7 Radio | Gray Style
+  </footer>
+</body>
+</html>

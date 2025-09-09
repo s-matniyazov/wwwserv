@@ -1,0 +1,31 @@
+version: '3.8'
+services:
+  icecast:
+    image: moul/icecast
+    container_name: icecast
+    restart: always
+    ports:
+      - "8000:8000"
+    networks:
+      - radio-net
+    environment:
+      - ICECAST_SOURCE_PASSWORD=hackme
+      - ICECAST_ADMIN_PASSWORD=adminpass
+      - ICECAST_ADMIN_USER=admin
+
+  liquidsoap:
+    image: savonet/liquidsoap:v2.4.0
+    container_name: liquidsoap
+    restart: always
+    depends_on:
+      - icecast
+    volumes:
+      - ./radio.liq:/etc/liquidsoap/radio.liq
+      - ./music:/music
+    networks:
+      - radio-net
+    command: liquidsoap /etc/liquidsoap/radio.liq
+
+networks:
+  radio-net:
+    driver: bridge
