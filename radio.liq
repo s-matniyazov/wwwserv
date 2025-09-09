@@ -1,8 +1,4 @@
-radio = playlist(
-  mode="normal",
-  reload_mode="watch",
-  "/music"
-)
+radio = single("/music/song1.mp3")
 
 output.icecast(
   %mp3,
@@ -11,6 +7,6 @@ output.icecast(
   password = "hackme",
   mount = "/live",
   name = "My Radio Stream",
-  description = "24/7 Playlist Radio",
+  description = "24/7 AutoDJ",
   radio
 )
